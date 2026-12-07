@@ -274,25 +274,25 @@ public class testingZone {
             ArrayList<FlightIntel> foundFlightList = new ArrayList<>();
 
             try {
-                Scanner scanner = new Scanner(new File("datas.txt"));
-                while(scanner.hasNextLine()){
-                    String line = scanner.nextLine();
-                    if(line.trim().isEmpty()) continue;
-                    String[] lines = line.split("/");
-
-                    if(lines.length >= 6) { 
-                        FlightIntel obj = new FlightIntel(lines[0], lines[1], lines[2], lines[3], lines[4], lines[5]);
-                        foundFlightList.add(obj);
-                        String newInput = input.toUpperCase().trim();
-
-                        if(newInput != null && obj.flight != null && newInput.contains(obj.flight)){
-                            scanner.close();
-                            System.out.println(obj.flight);
-                            return obj;
+                try (Scanner scanner = new Scanner(new File("datas.txt"))) {
+                    while(scanner.hasNextLine()){
+                        String line = scanner.nextLine();
+                        if(line.trim().isEmpty()) continue;
+                        String[] lines = line.split("/");
+                        
+                        if(lines.length >= 6) {
+                            FlightIntel obj = new FlightIntel(lines[0], lines[1], lines[2], lines[3], lines[4], lines[5]);
+                            foundFlightList.add(obj);
+                            String newInput = input.toUpperCase().trim();
+                            
+                            if(newInput != null && obj.flight != null && newInput.contains(obj.flight)){
+                                scanner.close();
+                                System.out.println(obj.flight);
+                                return obj;
+                            }
                         }
                     }
                 }
-                scanner.close(); 
             } catch(FileNotFoundException e) {
                 System.out.println(e.getMessage());
             }
