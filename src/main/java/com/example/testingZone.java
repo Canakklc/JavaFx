@@ -1,6 +1,10 @@
 package com.example;
 
-// Test Comment
+// IDENTIFIED BUGS - POST HERE:
+// It seems that the system won't allow you to add flights that go past midnight.
+// For example, leaves at 20:45, arrives at 03:25, this isn't allowed for some reason.
+// I can only speculate at the moment it's related to the fact the arrival time is before the departure time.
+// Needs further testing, and then fixing. -- TheSuitedBear
 
 import java.io.File;
 import java.io.FileNotFoundException;
