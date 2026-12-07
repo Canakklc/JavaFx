@@ -3,6 +3,7 @@ package com.example;
 // Test Comment
 
 import java.io.File;
+import java.io.FileNotFoundException;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.io.PrintWriter;
@@ -252,19 +253,19 @@ public class testingZone {
                if (!file.exists()) {
                    file.createNewFile();
                }
-               Scanner scanner = new Scanner(file);
-               while (scanner.hasNextLine()) {
-                  String line = scanner.nextLine();
-                  if(line.trim().isEmpty()) continue;
-                  String[] lines = line.split("/");
-
-                  if(lines.length >= 6) {
-                      testingZone.FlightIntel obj = new FlightIntel(lines[0], lines[1], lines[2], lines[3], lines[4], lines[5]);
-                      testingZone.flightList.add(obj);
-                  }
+               try (Scanner scanner = new Scanner(file)) {
+                   while (scanner.hasNextLine()) {
+                       String line = scanner.nextLine();
+                       if(line.trim().isEmpty()) continue;
+                       String[] lines = line.split("/");
+                       
+                       if(lines.length >= 6) {
+                           testingZone.FlightIntel obj = new FlightIntel(lines[0], lines[1], lines[2], lines[3], lines[4], lines[5]);
+                           testingZone.flightList.add(obj);
+                       }
+                   }
                }
-               scanner.close();
-           } catch(Exception e){
+           } catch(IOException e){
                System.out.println("error: " + e.getMessage());
            }        
         }
@@ -292,7 +293,7 @@ public class testingZone {
                     }
                 }
                 scanner.close(); 
-            } catch(Exception e) {
+            } catch(FileNotFoundException e) {
                 System.out.println(e.getMessage());
             }
             
